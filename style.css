@@ -1,0 +1,144 @@
+:root {
+    --bg-color: #f4f7f6;
+    --panel-bg: #ffffff;
+    --text-main: #2c3e50;
+    --primary-blue: #0076a3;
+    --primary-hover: #005c80;
+    --status-producing: #2ecc71;
+    --status-blocked: #e74c3c;
+    --border-color: #d1d8e0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: var(--panel-bg);
+    width: 100%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    color: var(--primary-blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin-bottom: 25px;
+}
+
+/* Indicador de Status */
+.status-indicator {
+    padding: 12px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    transition: all 0.4s ease;
+}
+
+.status-producing {
+    background-color: rgba(46, 204, 113, 0.15);
+    color: var(--status-producing);
+    border: 1px solid var(--status-producing);
+}
+
+.status-blocked {
+    background-color: rgba(231, 76, 60, 0.15);
+    color: var(--status-blocked);
+    border: 1px solid var(--status-blocked);
+    animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from { box-shadow: 0 0 4px rgba(231, 76, 60, 0.3); }
+    to { box-shadow: 0 0 14px rgba(231, 76, 60, 0.6); }
+}
+
+/* Display do Contador */
+.counter-display {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+.counter-limit {
+    font-size: 1rem;
+    color: #95a5a6;
+    margin-bottom: 30px;
+}
+
+/* Painel de Botões */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn {
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.btn-input {
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+.btn-input:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+.btn-reset {
+    background-color: #7f8c8d;
+    color: white;
+    margin-top: 10px;
+}
+
+.btn-reset:hover {
+    background-color: #616a6b;
+}
+
+/* Animação para ocultar os botões de entrada suavemente */
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}

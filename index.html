@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador de Envase - SENAI Tech</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Célula de Envase</h1>
+        <p class="subtitle">Controle de Bandeja - SENAI Tech</p>
+
+        <div id="statusIndicator" class="status-indicator status-producing">
+            PRODUZINDO
+        </div>
+
+        <div id="counterDisplay" class="counter-display">0</div>
+        <div class="counter-limit">de 100 frascos</div>
+
+        <div class="button-group">
+            <button id="btnSensor" class="btn btn-input">Sensor Ótico (+1 frasco)</button>
+            <button id="btnCaixa" class="btn btn-input">Entrada de Caixa (+10 frascos)</button>
+            <button id="btnReset" class="btn btn-reset">Trocar Bandeja (Reset)</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
